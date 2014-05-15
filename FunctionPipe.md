@@ -1,0 +1,77 @@
+How to use the FunctionPipe object type.
+
+create a new csharp-tesselatable object.
+The code should create a class inherited from FunctionPipe.
+The class should have a inner class which implements the IFunctionPipeFunction interface.
+The constructor of the outer class should allocate a new instance of the inner class to 
+the pipeFunction member of the outer class. 
+
+The interface requires three functions to be implemented
+
+public void GetStartPosition(Vector3 p);
+     Sets the vector p to the starting point of the function.
+public void InitParameters();
+     Should initialize any variables used by the function.
+public void GetNextPosition(Vector3 p);
+     Calculate the 'next value' for the function and uses in to set the co-ordinates of the next point.
+     p contains the previous point going in and should contain the resulting point going out.
+
+The whole thing looks like this
+
+	object {
+	shader metal
+	accel kdtree
+	type csharp-tesselatable
+	name fred
+	<code>
+	using System;
+	using SunflowSharp.Maths;
+	using SunflowSharp.Core.Primitive;
+	
+	namespace SunflowSharp.Core.Tesselatable
+	{
+		public class FunctionPipeTest : FunctionPipe
+		{		
+		 	
+		 	public FunctionPipeTest () {
+	                // set the parameters that control the size of the pipe
+	
+				pipeSegments = 1000;  
+				circleSegments = 8;
+				knotsPerPipeSegment = 12;
+				pipeRadius = 0.5f;
+	
+	               // create an instance of the function
+		 		pipeFunction = new LineFunction();
+			}
+	
+			class LineFunction : IFunctionPipeFunction {
+
+                               float delta, x;
+	
+				public void GetStartPosition(Vector3 p) {
+					p.set(0.0f, 0.0f, 0.0f);
+				}
+	
+				public void InitParameters()
+				{
+					x=0; 
+                                        delta = (float)(4.0 * Math.PI / 1000.0);  
+				}
+			
+				// calculate next attractor position
+				public void GetNextPosition(Vector3 p) 
+				{
+					x += delta;
+                                        p.x += 0.5f;
+					p.x += (float)Math.Sin(x);
+				}
+			
+			}
+		 	
+		}
+	}
+	</code>
+	}
+
+Which should produce a nice tube following a sine wave.
