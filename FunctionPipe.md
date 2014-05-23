@@ -9,13 +9,12 @@ the size of the pipe, and define an outline to be extruded. It no outline if def
 
 The interface requires three functions to be implemented
 
-public void GetStartPosition(Vector3 p);
+* public void GetStartPosition(Vector3 p) :
      Sets the vector p to the starting point of the function.
-public void InitParameters();
+* public void InitParameters() :
      Should initialize any variables used by the function.
-public void GetNextPosition(Vector3 p);
-     Calculate the 'next value' for the function and use it to set the co-ordinates of the next point.
-     p contains the previous point going in and should contain the resulting point going out.
+* public void GetNextPosition(Vector3 p) : Calculate the 'next value' for the function and use it to set the co-ordinates of the next point, 
+p contains the previous point going in and should contain the resulting point going out.
 
 The parameters that control the size and flexibility of the pipe are 
 * pipeSegments : The number of times the function is iterated. Each point is joined to the preceding point by a Bezier curve to make one segment.
