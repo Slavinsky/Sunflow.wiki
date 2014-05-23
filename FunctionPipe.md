@@ -49,9 +49,9 @@ The whole thing looks like this
                           // created by the function. It should be defined in the x/y plane
                           // This one defines a 5 point star.
 
+		        int circleSegments = 10;
 				double theta = 0;	 		
 		 		double thetaDelta = Math.PI * 2.0 / circleSegments;
-		        int circleSegments = 10;
 		        for (int i = 0; i < circleSegments ; i++) {
 		 			
 		 	       outlinePoints.Add(new Point3(
@@ -86,7 +86,7 @@ The whole thing looks like this
 				{
 					x += delta;
                     p.x += 0.5f;
-					p.x += (float)Math.Sin(x);
+					p.y += (float)Math.Sin(x);
 				}
 			
 			}
