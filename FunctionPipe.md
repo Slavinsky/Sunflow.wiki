@@ -5,8 +5,7 @@ The code should create a class inherited from FunctionPipe.
 The class should have a inner class which implements the IFunctionPipeFunction interface.
 The constructor of the outer class should allocate a new instance of the inner class to 
 the pipeFunction member of the outer class. You can also change the parameters that control
-the size of the pipe, and define an outline to be extrude. By default the outline is a 16 point
-'circle'.
+the size of the pipe, and define an outline to be extruded. It no outline if defined then we default to a 16 point 'circle'.
 
 The interface requires three functions to be implemented
 
