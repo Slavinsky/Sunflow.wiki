@@ -60,3 +60,5 @@ bspline (filter size = 4)
 ```
 Check this [page](http://gardengnomesoftware.com/dll_patch.php) out for a good overview of filters. Triangle and
 box are better for previews since they are faster. The other filters are recommended for final image rendering.
+
+![box](image/Teapot.box.png)
