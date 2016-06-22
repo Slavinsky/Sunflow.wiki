@@ -4,7 +4,8 @@ parser reads these code blocks in order. If the order of the blocks isn't right,
 shader is read before the shader block, the object won't get the shader because when Sunflow read the object's
 shader it didn't know that shader since it hadn't seen it yet. Similarly with instances, the object needs to be read first
 before the instance of that object is defined. Here's the order we suggest:
-* Image Settings
+
+* [Image Settings](../Image)
 * Lights
 * Shaders
 * Modifiers
