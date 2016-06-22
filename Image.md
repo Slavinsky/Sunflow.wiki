@@ -62,6 +62,6 @@ Check this [page](http://gardengnomesoftware.com/dll_patch.php) out for a good o
 box are better for previews since they are faster. The other filters are recommended for final image rendering.
 
 ![box](image/Teapot.box.png)  
-box
+* box
 ![triangle](image/Teapot.triangle.png )
-triangle
+* triangle
