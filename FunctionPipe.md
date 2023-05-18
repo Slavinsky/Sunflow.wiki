@@ -29,6 +29,7 @@ The whole thing looks like this
 	type csharp-tesselatable
 	name fred
 	<code>
+```cs
 	using System;
 	using SunflowSharp.Maths;
 	using SunflowSharp.Core.Primitive;
@@ -93,6 +94,7 @@ The whole thing looks like this
 		 	
 		}
 	}
+```
 	</code>
 	}
 
